@@ -6,6 +6,28 @@ This is done by doing the process in reverse, as there are many SQL query exampl
 
 ![image](https://github.com/ValachPatrik/dataengineering/assets/82080194/e5443f27-1384-4318-9da4-1b3de8eb86b7)
 
+## Results at a glance
+
+**This project (TUM Data Engineering course, 40 manually checked pairs):**
+
+| Check | Result |
+|---|---|
+| LLM translations (SPARQL → question) that were correct | about 75% |
+| LLM-as-judge for semantic equivalence | 0.6 F1, but it marked only 33% of the pairs correctly |
+| BLEU | failed: average 0.087, no split between correct and wrong pairs |
+| BERT embedding similarity, threshold 0.87 | removed every wrong pair in the sample and kept about one third of the data |
+
+**Follow-up paper: [Q-NL Verifier](https://arxiv.org/abs/2503.01385)** (Schwabe, Siebel, Valach, Acosta, 2025). The paper replaced the BERT threshold with a trained verifier:
+
+| Finding | Result |
+|---|---|
+| Human-written translations in LC-QuAD 2.0 that are correct | only 60% (GPT-4o: 97%) |
+| Cross-encoder verifier as a data filter (τ = 0.6) | Llama 3 data: 0.61 → **0.91** correct; LC-QuAD 2.0: 0.60 → **0.81** |
+| Rank correlation of the verifier score with manual accuracy | **1.0**, higher than BLEU, ROUGE and BERTScore |
+| GPT-4o-mini fine-tuned on 500 synthetic pairs, NL → SPARQL | 43% → **88%** correct (89% with verifier-filtered pairs), about $2 per model |
+
+The [B.Sc. thesis](https://github.com/ValachPatrik/BSC-thesis-paper) continues this work.
+
 ## The dataset
 The dataset used for creating the prompt and testing is the lc_quad dataset https://huggingface.co/datasets/mohnish/lc_quad
 The columns relevant to our purpose are 'question', 'paraphrased_question', 'sparql_wikidata'
